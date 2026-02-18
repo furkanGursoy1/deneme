@@ -1,0 +1,43 @@
+ID,Title,Precondition,TestData,Steps,ExpectedResult,Notes,Priority
+TC-GRD-001,"Kategori sayfası yüklenme ve temel elemanların görünürlüğü","İnternet bağlantısı; tarayıcı çerezleri temiz","-","1) Verilen URL'yi aç; 2) Sayfa başlığını ve breadcrumb'ı kontrol et; 3) Filtre panelinin, sıralama kutusunun ve ürün ızgarasının göründüğünü doğrula","Sayfa yüklenir (kullanıcı görülebilir içerik 3–8s içinde). Breadcrumb, kategori başlığı görünür. En az 1 ürün kartı listelenmiş olmalı.","Sayfa çok yavaşsa ekran görüntüsü al; network kaydı al","Critical"
+TC-GRD-002,"Ürün kartı (listing) elemanlarının doğrulanması","TC-GRD-001 başarılı","İlk ürün kartı","1) İlk ürün kartını seç; 2) Kart üzerinde ürün resmi, başlık, fiyat, indirimli fiyat (varsa), stok etiketi ve butonları kontrol et; 3) Resme tıklayarak PDP'ye gitmeyi doğrula","Ürün görseli, başlık, fiyat, stok/etiket görünür. Resim tıklanabilir; PDP’ye gidilmeli.","Bazı ürünlerde 'Stokta yok' olabilir; bu ürünler ayrı test gerektirir","Critical"
+TC-GRD-003,"Sayfalama / Load more / Sonsuz kaydırma çalışması","Birden fazla sayfa olması","-","1) Sayfa altına kadar kaydır veya 'Daha fazla göster' butonuna tıkla; 2) Yeni ürünlerin yüklendiğini doğrula; 3) Back/forward ile sayfa durumunu kontrol et","Yeni ürünler yüklendi; sayfa durumunda tutarlılık (veya URL param ile korunma) sağlanmalı.","Back/forward senaryosunda URL paramları kontrol edilecek","High"
+TC-GRD-004,"Sıralama (Sort) fonksiyonlarının doğrulanması","Ürünlerde farklı fiyat/puan olmalı","'Fiyata göre artan', 'Fiyata göre azalan'","1) Sort dropdown'tan 'Fiyata göre artan' seç; 2) İlk 3 ürünün fiyatlarını kontrol et; 3) 'Fiyata göre azalan' seç","Seçilen sıralamaya göre ürünler doğru sıralanır; sonuçlar sayfa yenilemeden güncellenir veya URL paramı değişir.","Fiyat biçimi numeric olmalı; para birimini doğrula","High"
+TC-GRD-005,"Tek bir filtre uygulanması (ör. Marka)","Filtre seçenekleri görünür olmalı","Marka = 'X' (mevcut bir marka)","1) Filtre panelinden bir marka seç; 2) Uygula; 3) Rastgele 3 ürünün markasını kontrol et","Sonuçlar sadece seçilen markaya ait ürünleri gösterir; filtre seçimi görünür (chip ya da seçili kutu).","Mevcut marka yoksa test atlanır; örnek marka belirt","Critical"
+TC-GRD-006,"Çoklu filtreleme ve filtre temizleme","Birden fazla filtre seçeneği mevcut","Marka='X'; Fiyat aralığı=1000-3000","1) Marka filtresi seç; 2) Fiyat aralığı seç; 3) Uygula ve sonuçları kontrol et; 4) Filtreleri temizle ve listeyi kontrol et","Çoklu filtreleme doğru çalışır; filtre temizlendiğinde liste orijinale döner.","Filtre temizle butonunun görünürlüğü kontrol edilecek","High"
+TC-GRD-007,"Filtre kombinasyonunda sonuç bulunmama durumu (No results)","Filtre kombinasyonu sonuçsuz bırakmalı","Kasıtlı sonucu olmayan kombinasyon","1) Kombinasyonu uygula; 2) 'Sonuç yok' mesajını kontrol et; 3) Alternatif önerileri kontrol et","Kullanıcıya 'sonuç bulunamadı' mesajı gösterilir; alternatif/temizle opsiyonları sunulur.","Mesaj içerik ve linkleri doğrula","Medium"
+TC-GRD-008,"Quick View / Hızlı bakış modalı çalışması (varsa)","Ürün kartlarında quick-view mevcut olmalı","İlk ürün","1) Quick View butonuna tıkla; 2) Modal içeriğini kontrol et (resim, fiyat, varyasyon, sepete ekle); 3) Modal üzerinden sepete ekleme yapılabiliyorsa yap","Modal açılır; bilgiler görünür; modal üzerinden sepete ekleme yapılabiliyorsa sepet güncellenir.","Quick View yoksa test atlanır","High"
+TC-GRD-009,"Ürün detay sayfasına (PDP) yönlendirme ve doğrulama","Ürün listesinde en az 1 ürün","İlk ürün -> PDP","1) Ürün başlığı veya resmine tıkla; 2) PDP açıldığında başlık, fiyat, stok, varyasyon, sepete ekle görünürlüğünü doğrula","PDP bilgileri listing ile tutarlı (başlık, fiyat); PDP'den sepete ekleme çalışmalı.","PDP içeriklerinin eşleşip eşleşmediği kontrol edilecek","Critical"
+TC-GRD-010,"Listingten veya PDP'den sepete ekleme — guest kullanıcı","Seçilen ürün stokta olmalı","İlk uygun ürün","1) Ürün kartından veya PDP'den 'Sepete Ekle' bas; 2) Sepet onay bildirimi veya sepet ikonundaki artışı kontrol et; 3) Sepete git ve adet/fiyat doğrula","Ürün sepet listesine eklenir; guest için ekleme sonrası login zorunluluğu olmamalı.","Eğer login popup çıkarsa not al","Critical"
+TC-GRD-011,"Beğenme / Favoriye ekleme daveti (guest için login yönlendirmesi)","Favori butonu görünür olmalı","İlk ürün","1) Kalp/favori butonuna tıkla; 2) Gelen davranışı kontrol et (login popup veya yönlendirme)","Guest kullanıcı için favori ekleme login gerektiriyorsa uygun uyarı/popup gösterilir; linkler çalışır.","Popup metinleri ve linkleri doğrula","Medium"
+TC-GRD-012,"Mobil / Responsive görüntü kontrolü","Tarayıcı mobil simülasyon modu kullanılacak","Ekran: 375x812 (iPhone)","1) Mobil görünümde sayfayı aç; 2) Menü/filtrelerin açılıp kapandığını kontrol et; 3) Sepete ekleme ve PDP yönlendirmesini mobilde test et","Mobil görünümde ana fonksiyonlar erişilebilir; overlay öğeler içeriği kapatmamalı","Gerçek cihazda da rastgele doğrula","Critical"
+TC-GRD-013,"Filtre/Sort sonucu URL ile paylaşılabilirlik (query param kontrolü)","Filtre veya sort seçildiğinde URL güncellenmeli (opsiyonel)","Marka='X' + Fiyata göre artan","1) Filtre ve sort uygula; 2) URL'yi kopyala yeni sekmede aç","Yeni sekmede aynı filtrelenmiş sonuç görünmeli; veya durum paylaşılabilir olmalı","Eğer URL güncellenmiyorsa bunu not et","Medium
+
+
+DETAILED_TESTS: 5 examples with screenshot guidance
+
+ID,Step,Action,Expected UI, ScreenshotName
+TC-GRD-001,1,Open URL https://www.koctas.com.tr/gardirop/kapakli-gardirop/c/109011002,"Page header, breadcrumb, category title visible","screenshot_TC-GRD-001_step1_fullpage.png"
+TC-GRD-001,2,Zoom/crop breadcrumb and category title,"Breadcrumb like 'Ana Sayfa > Gardırop > Kapaklı Gardırop' visible","screenshot_TC-GRD-001_step2_breadcrumb.png"
+TC-GRD-001,3,Check filter panel and sort dropdown,"Filter panel with Brand/Price etc and sort dropdown visible","screenshot_TC-GRD-001_step3_filters.png"
+TC-GRD-001,4,Check product grid first 3 cards,"At least 1 product card with image, title, price visible","screenshot_TC-GRD-001_step4_productgrid.png"
+
+TC-GRD-002,1,Crop first product card,"Product image, title, price, labels visible","screenshot_TC-GRD-002_step1_card.png"
+TC-GRD-002,2,Crop price area,"Numeric price format visible","screenshot_TC-GRD-002_step2_price.png"
+TC-GRD-002,3,Click image to open PDP,"PDP opens with product title at top","screenshot_TC-GRD-002_step3_afterclick_pdp.png"
+TC-GRD-002,4,If available click add-to-cart on listing,"Toast or mini-cart shows product added","screenshot_TC-GRD-002_step4_toast.png"
+
+TC-GRD-005,1,Select a brand filter and apply,"Selected brand checkbox/tick visible","screenshot_TC-GRD-005_step1_selectbrand.png"
+TC-GRD-005,2,After filter applied check results,"Filtered product list visible","screenshot_TC-GRD-005_step2_filteredresults.png"
+TC-GRD-005,3,Open 3 random products and check brand on PDP,"PDP shows same brand","screenshot_TC-GRD-005_step3_product1.png"
+TC-GRD-005,4,Check filter chip is visible,"Filter chip or selected state visible","screenshot_TC-GRD-005_step4_filterchip.png"
+
+TC-GRD-010,1,Click add-to-cart on listing or PDP,"Toast or mini-cart visible; cart icon count increased","screenshot_TC-GRD-010_step1_toast_minicart.png"
+TC-GRD-010,2,Open cart page and verify product,"Cart page shows product, qty, price, total","screenshot_TC-GRD-010_step2_cartpage.png"
+TC-GRD-010,3,Change qty to 2 and verify total,"Total updates accordingly","screenshot_TC-GRD-010_step3_qtychange.png"
+TC-GRD-010,4,Remove product and verify cart empty,"Cart empty message visible","screenshot_TC-GRD-010_step4_cartempty.png"
+
+TC-GRD-012,1,Open page in mobile viewport 375x812,"Mobile header and hamburger visible","screenshot_TC-GRD-012_step1_mobile_header.png"
+TC-GRD-012,2,Open mobile menu and verify categories,"Mobile menu shows categories","screenshot_TC-GRD-012_step2_mobile_menu.png"
+TC-GRD-012,3,Open mobile filter modal and select filter,"Filter modal visible and selection possible","screenshot_TC-GRD-012_step3_mobile_filter.png"
+TC-GRD-012,4,Open PDP on mobile and verify add-to-cart button,"Add-to-cart visible and tappable","screenshot_TC-GRD-012_step4_mobile_pdp_addtocart.png"
